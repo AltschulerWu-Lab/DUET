@@ -130,8 +130,9 @@ throughout.
 
 - **Unique minimum** (default; `"unique_minimum"` or `duet.UniqueMinimum()`): a read is assigned
   only if one codeword has a strictly lower cost than all others. Ties count as errors.
-- **Margin decoding** (`duet.MarginDecoding(k)`, k >= 0; the paper's margin-γ decoder): a read is
-  assigned only if every other codeword costs more by more than k; otherwise it is rejected.
+- **Margin decoding** (`duet.MarginDecoding(k)`, k >= 0; the paper's decoding rule with a confidence
+  margin γ): a read is assigned only if every other codeword costs more by more than k; otherwise it
+  is left unassigned.
 
 k is in the units of the metric: mismatches under Hamming, a natural-log likelihood ratio under
 NLL (k = 2.94 means a pairwise posterior above 0.95), so the same k is much stricter under Hamming.

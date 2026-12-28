@@ -348,7 +348,7 @@ duet.MarginDecoding(k)
 | Rule | A read of codeword s decodes correctly when | Paper name |
 |---|---|---|
 | `duet.UniqueMinimum()` (default) | s alone has the lowest cost; ties are errors | unique-minimum decoding |
-| `duet.MarginDecoding(k)`, k >= 0 | every other codeword costs more than the cost of s plus k | margin-γ decoder, γ = k |
+| `duet.MarginDecoding(k)`, k >= 0 | every other codeword costs more than the cost of s plus k | decoding rule with a confidence margin γ, γ = k |
 
 Pass an instance, with parentheses. The rule applies to the PEP and to the evaluation. See
 [Decoding rules](noise_channels.md#decoding-rules).

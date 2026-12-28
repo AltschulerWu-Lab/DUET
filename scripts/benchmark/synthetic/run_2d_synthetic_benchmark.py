@@ -17,12 +17,11 @@ An optional top-level `device` key ("cpu" default, or "gpu", "gpu:all",
 cache and DUET's PEP matrix — on GPU. The swap search, greedy baselines,
 and exhaustive scoring always run on CPU.
 
-Usage (the paper's configuration is experiments/synthetic_hvr/config.yaml;
-its `outdir` is relative to the working directory, so run it from that folder,
-as experiments/synthetic_hvr/run.sh does):
-    cd experiments/synthetic_hvr
-    PYTHONPATH=../.. python -m scripts.benchmark.synthetic.run_2d_synthetic_benchmark \
-        --config config.yaml -v
+Usage, from the repository root (the config's `outdir` is relative to the
+working directory). No experiment in experiments/ runs this script; release
+v0.2.0 has a full configuration in experiments/synthetic_hvr/:
+    PYTHONPATH=. python -m scripts.benchmark.synthetic.run_2d_synthetic_benchmark \
+        --config <config>.yaml -v
 """
 from __future__ import annotations
 

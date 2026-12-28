@@ -1,0 +1,27 @@
+# =============================================================================
+# Fig 2 and Supp Fig S1: the synthetic enumeration benchmark.
+#
+# The design problem itself is fixed in benchmark.py and is not a setting: 20
+# distinct random length-8 binary codewords per pool, any 10 of them a codebook
+# (184,756 codebooks), 4 noise channels x 3 error rates (5%, 10%, 20%), exact
+# decoding accuracy over the 256 reads, lambda = 0, 0.01, ..., 1, patience 200
+# and 20,000 simulated reads per codeword for DUET's own surrogate. This file
+# holds only where to write, how many processes to use, which pools to run and
+# which other codebook sizes to repeat the benchmark at.
+#
+# The scripts here are the ones that produced the paper's tables and figures (as
+# run 2026-12-27). Those had no config: the pools and sizes below were constants
+# in them, and they wrote next to themselves. See README.md.
+#
+# Read by every script here through benchmark.read_config(). outdir is relative
+# to this folder (run.sh cd's into it first).
+# =============================================================================
+
+outdir: ../../results/experiments/synthetic_enumeration
+# Worker processes, one condition each. The results do not depend on it.
+processes: 20
+# Pool p is drawn from seed 41 + p. The paper uses pools 1 to 20 (240 conditions);
+# the example condition of Fig 2b,d is in pool 13.
+pools: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+# Codebook sizes of Supp Fig S1b,c besides 10, which is the main benchmark.
+sizes: [4, 5, 6, 8, 12]

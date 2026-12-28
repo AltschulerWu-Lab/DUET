@@ -205,11 +205,12 @@ These serve users; the paper's runs used other settings per benchmark:
 All paper runs use unique-minimum decoding. The paper's seeds come from the
 runners' own scheme (per-trial seeds for OPS; one top-level seed for
 MERFISH), so reproducing a run exactly needs the private `_stage_seeds=`, as
-`tests/test_api_parity.py` does. The synthetic studies
-(`experiments/synthetic_objective_correlation`; `experiments/synthetic_hvr`,
-101 lambdas, `num_samples` 20,000) run on integer-encoded synthetic pools
-against exhaustive enumeration and greedy baselines; they have no facade
-equivalent and stay in `experiments/`. The paper's accuracies come from
+`tests/test_api_parity.py` does. The synthetic study
+(`experiments/synthetic_enumeration`, 101 lambdas, 20,000 simulated reads per
+codeword; it replaced `experiments/synthetic_objective_correlation` and
+`experiments/synthetic_hvr` on 2026-12-27) runs on small synthetic pools
+against exhaustive enumeration and greedy selection; it has no facade
+equivalent and stays in `experiments/`. The paper's accuracies come from
 evaluating DUET together with the baselines, so the facade reproduces them
 statistically, not bit for bit.
 

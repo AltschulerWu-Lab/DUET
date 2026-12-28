@@ -260,7 +260,7 @@ codebook of a design under a second channel, pass `eval_channel=` to the design 
 
 | Paper | Code |
 |---|---|
-| candidate set $C_i$, number selected $k_i$ | `group`, `quota` |
+| candidate set $C_g$, number selected $k_g$ | `group`, `quota` |
 | codeword, codeword length $n$ | `sequence` (cut to `seq_length`), `barcode`; `seq_length`, `n_bits` |
 | noise channel, decoding rule | `channel` and `eval_channel`, `rule` |
 | pairwise error probability (PEP) | computed internally; kept on disk with `cache_dir` |

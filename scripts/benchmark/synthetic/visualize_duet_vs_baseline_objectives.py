@@ -9,8 +9,8 @@ Reads the run directory's baseline-objectives parquet — either
 mid-stream). Renders a 5x4 small-multiples SVG per unique `trial` value
 under <indir>/figures/baseline_comparison_per_trial/trial_<id>.svg
 (zero-padded to two digits). The per-trial figures are debug plots
-(duet.plotting.tiers): by default only trial_01.svg, the paper panel, is
-written; --debug-plots writes every trial.
+(duet.plotting.tiers): by default only trial_01.svg, the representative
+trial, is written; --debug-plots writes every trial.
 
   - Rows = objective (DUET objective, mean NLL, min NLL, mean Hamming, min Hamming).
   - Columns = noise channel (symmetric, position_varying, asymmetric, position_varying_asymmetric).
@@ -22,11 +22,11 @@ Cross-trial summary statistics are the responsibility of
 visualize_baseline_summary.py — this figure deliberately shows one trial
 at a time so the visual and the annotation describe the same data.
 
-Usage (from the repository root; experiments/synthetic_objective_correlation/run.sh
-runs it on that experiment's output folder):
+Usage, from the repository root, on the output folder of a baseline-objectives
+run. No experiment in experiments/ runs this script; release v0.2.0 has one
+that does, experiments/synthetic_objective_correlation/:
     PYTHONPATH=. python -m scripts.benchmark.synthetic.visualize_duet_vs_baseline_objectives \
-        --indir results/experiments/synthetic_objective_correlation \
-        [--debug-plots]
+        --indir <run-directory> [--debug-plots]
 """
 from __future__ import annotations
 
@@ -61,12 +61,12 @@ NOISE_COL_ORDER: List[Tuple[str, str]] = [
 # names and display labels are needed here.
 OBJECTIVE_ROWS: List[Tuple[str, str]] = [(col, label) for col, label, _ in OBJECTIVES]
 
-# The paper panel is trial 1 (seed 42), picked by hand as the
-# "representative trial" (trial_01.svg). It is written by default, the other
-# trials only with --debug-plots. This visualizer takes no config
-# (experiments/synthetic_objective_correlation/run.sh passes only --indir), so
-# the panel is named here, relative to <indir>/figures/, instead of under the
-# config's visualization.paper_panels.
+# Trial 1 (seed 42) was picked by hand as the "representative trial"
+# (trial_01.svg); it was a panel of an earlier version of the paper. It is
+# written by default, the other trials only with --debug-plots. This
+# visualizer takes no config (it is given only --indir), so the panel is
+# named here, relative to <indir>/figures/, instead of under a config's
+# visualization.paper_panels.
 PAPER_PANELS = frozenset({"baseline_comparison_per_trial/trial_01"})
 
 

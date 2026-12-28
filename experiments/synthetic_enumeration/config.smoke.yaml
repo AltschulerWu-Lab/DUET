@@ -1,0 +1,8 @@
+# Smoke config (VARIANT=smoke): config.yaml with one pool (pool 13, which holds
+# the example condition of Fig 2b,d) and one other codebook size, outdir under
+# results/smoke/. Same code path; config.yaml has the full description.
+
+outdir: ../../results/smoke/synthetic_enumeration
+processes: 12
+pools: [13]
+sizes: [4]

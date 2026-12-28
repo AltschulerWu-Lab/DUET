@@ -10,9 +10,9 @@ match the paper's statistically, not number for number.
 ## Hardware and time
 
 Reference machine: Ubuntu 20.04, 2 x Intel Xeon E5-2640 v4 (40 threads), 220 GB RAM, 4 x NVIDIA
-TITAN X (Pascal, 12 GB), CUDA 12.7 driver. Eight experiments need NVIDIA GPUs; do not switch them
+TITAN X (Pascal, 12 GB), CUDA 12.7 driver. Seven experiments need NVIDIA GPUs; do not switch them
 to CPU (far slower, and decoding can differ: [Reproducibility](design.md#reproducibility)). All
-twelve took about 104 h (4.3 days): 19 h for the first eight in run order, 20 min for the next two,
+eleven took about 104 h (4.3 days): 19 h for the first seven in run order, 20 min for the next two,
 9 h and 76 h for the last two. Most need under 15 GB of disk and a few GB of RAM;
 [Experiments](#experiments) lists the exceptions.
 
@@ -135,8 +135,7 @@ In the order `run_all.sh` runs them; each folder's README has the details.
 
 | Folder | What it reproduces | Device | Time | Needs |
 |---|---|---|---|---|
-| `synthetic_objective_correlation` | How well codebook objectives rank codebooks by true decoding accuracy | CPU | about 10 min | |
-| `synthetic_hvr` | How much of an enumerable Pareto front the λ sweep recovers | GPUs | about 20 min | |
+| `synthetic_enumeration` | Synthetic benchmark with every codebook enumerated: how well five surrogates rank codebooks by decoding accuracy, and how much of the true Pareto front each recovers | CPU | about 27 min on 20 processes | |
 | `ops_crispri_symmetric` | Medium-scale CRISPRi benchmark (1,000 genes, 10 rounds, symmetric channel) against the baselines | GPUs | about 30 min | `ops` env |
 | `ops_crispri_cross_eval` | The same design optimized under four NIS-seq channels, evaluated under the measured one | GPUs | about 2 h | `ops` env, [NIS-seq channel matrices](#nis-seq-data) |
 | `merfish_zhang2023_v2` | MERFISH, 1,147 genes, 32 bits, from the published codebook | GPUs | about 3.3 h | Zhang et al. codebook, expression table; 60 GB disk and about 40 GB RAM (memory-mapped PEP) |
@@ -148,31 +147,31 @@ In the order `run_all.sh` runs them; each folder's README has the details.
 | `ops_crispri_rounds_error_sweep` | The CRISPRi benchmark at 8 to 13 rounds and ε = 0.03, 0.05, 0.10 | GPUs | about 9 h | `ops` env, 47 GB disk |
 | `ops_crispick_genome_wide` | Genome-wide knockout library (20,114 genes, 14 rounds) under four NIS-seq channels | GPUs | about 76 h (16 to 19 h per arm) | CRISPick table, [NIS-seq channel matrices](#nis-seq-data), `ops` env, 1.7 TB disk at peak (334 GB of PEP cache per arm, kept for re-runs, plus up to 0.5 TB of scratch), 64 GB RAM |
 
-**What to compare.** `pep_grid_glyph` and `synthetic_objective_correlation` reproduce the paper
-exactly, and `nisseq_error_analysis` rebuilds the NIS-seq channel matrices byte for byte (it checks
-them against the repository's copies when your copy includes them); `synthetic_hvr` reproduced the
-paper on the reference GPUs. The OPS and MERFISH designs were first run with draws the configs do
-not repeat, so re-runs agree statistically: codebooks can differ and an operating point can move
-to a neighboring λ.
+**What to compare.** `pep_grid_glyph` and `synthetic_enumeration` reproduce the paper exactly, and
+each `run.sh` checks its output against the paper's (the glyph; the seven result tables of the
+synthetic benchmark). `nisseq_error_analysis` rebuilds the NIS-seq channel matrices byte for byte
+(it checks them against the repository's copies when your copy includes them). The OPS and MERFISH
+designs were first run with draws the configs do not repeat, so re-runs agree statistically:
+codebooks can differ and an operating point can move to a neighboring λ.
 
 ## Running
 
 <!-- docs-test: skip (runs experiments for hours) -->
 ```bash
 bash experiments/ops_crispri_symmetric/run.sh   # one experiment, from any directory
-bash experiments/run_all.sh                     # all twelve in table order, or name some
+bash experiments/run_all.sh                     # all eleven in table order, or name some
 ```
 
 Each `run.sh` checks its setup, logs every step and draws the figures. `run_all.sh` first checks the
 inputs, the `ops` environment and the genome-wide disk guard; `DRY_RUN=1` stops there:
 
 ```bash
-DRY_RUN=1 bash experiments/run_all.sh synthetic_objective_correlation pep_grid_glyph
+DRY_RUN=1 bash experiments/run_all.sh synthetic_enumeration pep_grid_glyph
 ```
 
 ```text
 run_all plan (stop-on-first-failure): 2 entries; preflight passed
-  1. synthetic_objective_correlation
+  1. synthetic_enumeration
   2. pep_grid_glyph
 DRY_RUN=1: nothing was run and no status file was written
 ```
@@ -205,8 +204,10 @@ ln -sT "$BIG/scratch" results/scratch/ops_crispick_genome_wide
 2. `bash experiments/pep_grid_glyph/run.sh` (seconds) writes `pairwise_error_final.svg` with sha256
    `13b0473c6c7384308f939d9a16accd60cd0995032c556446aa0689266d7733a2` on every machine, and prints
    `OK` when the file matches the paper's.
-3. `bash experiments/synthetic_objective_correlation/run.sh` (about 10 min, one core) reproduces the
-   paper exactly ([README](../experiments/synthetic_objective_correlation/README.md)).
+3. `VARIANT=smoke bash experiments/synthetic_enumeration/run.sh` (about 1 min on 12 processes) runs
+   one pool of the synthetic benchmark and prints the values of the paper's example condition
+   ([README](../experiments/synthetic_enumeration/README.md#smoke-test)). The full run checks every
+   result table against the paper's.
 
 ## Regression checks
 

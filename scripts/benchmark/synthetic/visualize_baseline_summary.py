@@ -43,7 +43,6 @@ from duet.benchmark.baseline_objectives import OBJECTIVES, round_for_ranking
 from duet.plotting import (
     BASELINE_OBJECTIVE_PALETTE,
     FIGURE_WIDTHS,
-    OKABE_ITO,
     apply_style,
 )
 from duet.plotting.tiers import add_debug_plots_arg
@@ -148,7 +147,7 @@ def render_spearman_figure(df: pd.DataFrame, out_path: Path):
         bp = ax.boxplot(
             box_data,
             positions=positions,
-            vert=False,
+            orientation="horizontal",
             whis=(5, 95),
             patch_artist=True,
             widths=0.6,
@@ -168,11 +167,11 @@ def render_spearman_figure(df: pd.DataFrame, out_path: Path):
         # over every column so the meaning is unambiguous regardless of
         # which panel a reader's eye lands on first.
         ax.axvline(
-            1.0, color=OKABE_ITO["vermillion"], linestyle="--", linewidth=1,
+            1.0, color="0.3", linestyle="--", linewidth=1,
         )
         ax.text(
             1.0, n_obj + 0.5, "Optimal",
-            color=OKABE_ITO["vermillion"],
+            color="0.3",
             ha="center", va="bottom", fontsize=8,
         )
 
@@ -270,7 +269,7 @@ def render_regret_figure(df: pd.DataFrame, out_path: Path):
         bp = ax.boxplot(
             box_data,
             positions=positions,
-            vert=False,
+            orientation="horizontal",
             whis=(5, 95),
             patch_artist=True,
             widths=0.6,
@@ -284,11 +283,11 @@ def render_regret_figure(df: pd.DataFrame, out_path: Path):
             flier.set(markerfacecolor=color, markeredgecolor=color)
 
         ax.axvline(
-            0.0, color=OKABE_ITO["vermillion"], linestyle="--", linewidth=1,
+            0.0, color="0.3", linestyle="--", linewidth=1,
         )
         ax.text(
             0.0, n_obj + 0.5, "Optimal",
-            color=OKABE_ITO["vermillion"],
+            color="0.3",
             ha="center", va="bottom", fontsize=8,
         )
 

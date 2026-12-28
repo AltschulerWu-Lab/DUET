@@ -168,10 +168,10 @@ Tubb5 0000001100110000      52.491     0.977
 
 ## The crowding objective
 
-For a codebook $S$, with $e_i$ the expression of gene $i$ and $b_{i,r} = 1$ when gene $i$'s
+For a codebook $S$, with $e_g$ the expression of gene $g$ and $b_{g,r} = 1$ when gene $g$'s
 barcode is 1 in bit $r$:
 
-$$T_r(S) = \sum_i e_i \, b_{i,r}, \qquad C(S) = \sum_r T_r(S)^2, \qquad \text{crowding} = 1 - \frac{C(S)}{C(S_0)}.$$
+$$T_r(S) = \sum_g e_g \, b_{g,r}, \qquad C(S) = \sum_r T_r(S)^2, \qquad \text{crowding} = 1 - \frac{C(S)}{C(S_0)}.$$
 
 $T_r$ is the expression-weighted load of bit $r$. $C$ penalizes both a high total load and an
 uneven one, so with mixed Hamming weights the search tends to give low-weight barcodes to
@@ -179,7 +179,7 @@ abundant genes. The objective is anchored at the starting codebook $S_0$; to com
 from runs with different starting codebooks, use
 $C(S)$ = `res.provenance["merfish"]["crowding_anchor_C_S0"] * (1 - crowding)`.
 
-$C$ is a proxy that the search can update quickly. The paper also evaluates optical crowding
+$C$ is a surrogate that the search can update quickly. The paper also evaluates optical crowding
 with the spot simulation of Boström et al. (2025), whose resolved fraction `design_merfish` does
 not compute; the MERFISH experiments in `experiments/` do
 ([Reproducing the paper](reproducing_the_paper.md#experiments)). The crowding objective uses one

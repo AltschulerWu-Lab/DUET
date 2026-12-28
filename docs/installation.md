@@ -45,7 +45,7 @@ python -c "import duet; print(duet.__version__)"
 ```
 
 ```text
-0.2.0
+0.2.1
 ```
 
 `0+unknown` means DUET was imported from the source tree without being installed. Next, check

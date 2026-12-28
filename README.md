@@ -65,7 +65,7 @@ pip install ".[gpu]"    # CPU only: pip install .
 
 The `gpu` extra installs CuPy for CUDA 12. Installation takes about a minute: creating the
 environment took 42 s, `pip install .` 27 s and the `gpu` extra 10 s more. Check it (this prints
-`0.2.0`):
+`0.2.1`):
 
 ```bash
 python -c "import duet; print(duet.__version__)"
@@ -231,8 +231,7 @@ Rao, L., Wu, L. F. & Altschuler, S. J. DUET: Multi-objective optimization of cod
 barcode-based assays. Submitted.
 
 The software citation is in [CITATION.cff](CITATION.cff). Each release is archived on Zenodo:
-DUET v0.2.0, the version used in the manuscript, is
-[doi:10.5281/zenodo.23201289](https://doi.org/10.5281/zenodo.23201289), and
+DUET v0.2.1 is the version used in the manuscript, and
 [doi:10.5281/zenodo.23201288](https://doi.org/10.5281/zenodo.23201288) always resolves to the
 latest release.
 

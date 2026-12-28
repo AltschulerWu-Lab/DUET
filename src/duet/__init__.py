@@ -21,7 +21,7 @@ Examples
 --------
 >>> import duet
 >>> duet.__version__  # doctest: +SKIP
-'0.2.0'
+'0.2.1'
 """
 
 from importlib.metadata import PackageNotFoundError as _PackageNotFoundError

@@ -21,7 +21,7 @@ What it does:
 Expected output (Intel Xeon E5-2640 v4, 4 CPU cores, CPU only; runtime
 15 s):
 
-    DUET 0.2.0 quickstart (OPS). Toy scale, on CPU: real libraries should run on GPU (pip install "duet-codebook[gpu]", device="auto").
+    DUET 0.2.1 quickstart (OPS). Toy scale, on CPU: real libraries should run on GPU (pip install "duet-codebook[gpu]", device="auto").
     Candidate pool
       groups                  51
       candidates              550

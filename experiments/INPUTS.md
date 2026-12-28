@@ -1,15 +1,15 @@
 # Experiment inputs
 
-This is the manifest of every input file read by the twelve experiments in `experiments/`. For each file it gives the hash, the size, whether it is in the repository, and where it comes from: how to download, build or request it if it is not in the repository.
+This is the manifest of every input file read by the eleven experiments in `experiments/`. For each file it gives the hash, the size, whether it is in the repository, and where it comes from: how to download, build or request it if it is not in the repository.
 
 - Hashes are full sha256 and sizes are in bytes (`sha256sum` and `stat -L -c %s`, following symlinks).
 - Paths are repo-relative.
 - **In the repository?** column: **Yes** means the file is in the repository. **If permitted** marks the NIS-seq channel matrices: they are fitted from spot-level base calls that the authors of Fandrey et al. (2025) shared on request, and are included only with their permission. If one is missing from your copy, rebuild it with `experiments/nisseq_error_analysis` ([below](#nis-seq-channel-matrices)). **No** means you download, build or request the file; [Inputs not in the repository](#inputs-not-in-the-repository) says how.
 - λ uses the current convention, where λ = 1 is decode-only. File names from before 2026-09-11 use λ_old = 1 − λ.
 
-## Synthetic experiments and the Fig 1b glyph: no data files
+## The synthetic benchmark and the Fig 1b glyph: no data files
 
-`synthetic_objective_correlation` (Fig 2a,b) and `synthetic_hvr` (Supp S1) read no data files. Their runners build candidate pools, scores and noise channels in memory from the config. Apart from the config, the only file they read is the shared stylesheet (last row of the table below).
+`synthetic_enumeration` (Fig 2, Supp S1) reads no data files. `benchmark.py` builds the candidate pools, scores and noise channels in memory from fixed seeds. Apart from the config, the only files the experiment reads are the shared stylesheet (last row of the table below) and its own `paper_tables.sha256`, the checksums of the paper's result tables, which `run.sh` compares a full run with.
 
 `pep_grid_glyph` (Fig 1b) reads no data file either. Its values are illustrative placeholders written into the script.
 
@@ -64,7 +64,7 @@ This is the manifest of every input file read by the twelve experiments in `expe
 | nisseq_error_analysis | `data/raw/NISseq_HeLa_IL1b/NIS-seq_HeLa_IL1b/E-9C_Sequences_B4.txt` | `b0c8dce56815bcefc852a7e4a17a7e8deb6e115639f65e21f5e47b0d049c508c` | 240,773,689 | No (on request) | Same source; E-9C, B4. | 5,166,013 rows. |
 | nisseq_error_analysis | `data/raw/NISseq_HeLa_IL1b/NIS-seq_HeLa_IL1b/E-9C_Sequences_B5.txt` | `ff0ae0aa93623fc641cf32ad7d221c91730b3860d9b3d21db27e7a19e0ab3bef` | 207,131,231 | No (on request) | Same source; E-9C, B5. | 4,448,310 rows. The 8 files total 1,530,782,003 B and 32,889,778 reads. |
 | nisseq_error_analysis | `experiments/nisseq_error_analysis/error_utils.py` | `ce33aed8e64b957244fc409610bf54fab3ef4c91b200cdfbc5da478a6df69aea` | 36,486 | Yes | NIS-seq error-analysis helpers, beside the notebook. | Code, not data. The notebook imports it from its own folder (`NISSEQ_ERROR_UTILS_DIR`, which `run.sh` sets to that folder). An edit to it changes S3a; the byte-for-byte provenance check would catch compute drift when your copy has the reference matrices (otherwise compare with the sha256 values in `nisseq_error_analysis/README.md`, Compare after a re-run). |
-| all twelve (no effect on `pep_grid_glyph`, which writes its SVG as text) | `src/duet/plotting/duet_publication.mplstyle` | `6f04360e9d9d7ae68f33fe12f9b1635ea9963dd0f5654e20d5eb71965881299a` | 2,123 | Yes | Repo (shared publication style). | Read by `apply_style()` in every plotting step. This is code-side configuration, not data. |
+| all eleven (no effect on `pep_grid_glyph`, which writes its SVG as text) | `src/duet/plotting/duet_publication.mplstyle` | `6f04360e9d9d7ae68f33fe12f9b1635ea9963dd0f5654e20d5eb71965881299a` | 2,123 | Yes | Repo (shared publication style). | Read by `apply_style()` in every plotting step. This is code-side configuration, not data. |
 
 ## Upstream sources (not read at run time)
 
@@ -119,7 +119,7 @@ for kind, name in [("positional", "nisseq_positional_10rounds.npy"),
 
 ## Cross-experiment and intermediate inputs
 
-These files are produced by a run, not deposited. Outputs read only by the writing run's own visualizers and figure scripts (for example `results.csv` and `metrics.csv` read by `visualize_*.py` or `make_figures.py`, and the synthetic parquet files) are not listed.
+These files are produced by a run, not deposited. Outputs read only by the writing run's own visualizers and figure scripts (for example `results.csv` and `metrics.csv` read by `visualize_*.py` or `make_figures.py`, and the tables of `synthetic_enumeration`) are not listed.
 
 | Reader | Path read | Written by | Notes |
 |---|---|---|---|

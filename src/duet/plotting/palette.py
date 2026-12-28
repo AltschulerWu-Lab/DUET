@@ -120,21 +120,6 @@ ERROR_CATEGORY_PALETTE: dict[str, str] = {
 }
 
 
-# Per-objective palette for the baseline-objectives visualizers (the
-# DUET-vs-baseline trial scatter and the cross-trial summary boxplot).
-# Keyed by the OBJECTIVES column name so both visualizers pull from one
-# source and the figures stay color-consistent. Vermillion is reserved
-# for the "Optimal" reference line on the summary plots, so no objective
-# uses it. Yellow is skipped — too pale to read on white.
-BASELINE_OBJECTIVE_PALETTE: dict[str, str] = {
-    "duet_objective":         OKABE_ITO["sky_blue"],
-    "mean_pairwise_nll":      OKABE_ITO["bluish_green"],
-    "min_pairwise_nll":       OKABE_ITO["orange"],
-    "mean_pairwise_hamming":  OKABE_ITO["reddish_purple"],
-    "min_pairwise_hamming":   OKABE_ITO["blue"],
-}
-
-
 # DNA-base palette for ATCG sequencing-error plots. Picks four hues from
 # matplotlib's `tab10` palette that don't appear in METHOD_PALETTE — the
 # two palettes are placed side-by-side in manuscript figures and need to
@@ -190,6 +175,25 @@ def sequential_shades(base_hex: str, n: int) -> list[str]:
 # METHOD_PALETTE hue.
 OVERLAY_VARIANT_PALETTE: dict[str, str] = {
     "Sivanandan et al. (ED=1)": sequential_shades(OKABE_ITO["orange"], 3)[1],
+}
+
+
+# Per-objective palette for the baseline-objectives visualizers (the
+# DUET-vs-baseline trial scatter and the cross-trial summary boxplot).
+# Keyed by the OBJECTIVES column name so both visualizers pull from one
+# source and the figures stay color-consistent. Hue marks the family and
+# matches METHOD_PALETTE: DUET is blue there too, and the minimum-based
+# objectives share their hue with the greedy method that uses the same
+# distance (Greedy-NLL-MO vermillion, Greedy-Hamming-MO reddish purple).
+# Blue is kept for DUET alone, so no alternative takes a shade of it.
+# Within the Hamming family the mean is the middle step of a three-step
+# ramp to white; within the NLL family it is orange.
+BASELINE_OBJECTIVE_PALETTE: dict[str, str] = {
+    "duet_objective":         OKABE_ITO["blue"],
+    "mean_pairwise_nll":      OKABE_ITO["orange"],
+    "min_pairwise_nll":       OKABE_ITO["vermillion"],
+    "mean_pairwise_hamming":  sequential_shades(OKABE_ITO["reddish_purple"], 3)[1],
+    "min_pairwise_hamming":   OKABE_ITO["reddish_purple"],
 }
 
 

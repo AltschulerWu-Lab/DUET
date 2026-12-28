@@ -110,7 +110,7 @@ Expectations (not bit-identical overall):
   - `duet.pep.num_cpus` does not change the counts. But it is in the PEP fingerprint, as is the `channel_matrix_path` string, so changing either forces a cold rebuild.
 - **Per-λ seed.** The per-λ optimizer seed is `seed + int(λ·1000)`, so re-runs are new draws, not relabelings.
   - The seeds are 42, 142, …, 1042; λ = 0.80 uses 842. The paper's run used the opposite λ convention, so it used 242 at that operating point.
-  - At temperature 0 the seed only breaks exact ties among maximal swap deltas. No such tie changed an outcome in `synthetic_hvr`; that has not been checked here.
+  - At temperature 0 the seed only breaks exact ties among maximal swap deltas. Whether such a tie changes an outcome has not been checked here.
 
 ## Smoke test
 

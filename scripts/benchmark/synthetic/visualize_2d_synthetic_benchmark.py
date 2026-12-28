@@ -5,7 +5,7 @@ Visualize 2-D synthetic benchmark output.
 Reads results.parquet and hv_summary.parquet from a benchmark run and
 renders the following artifacts. Items 3 and 4 are debug plots
 (duet.plotting.tiers), written only with --debug-plots; the rest are written
-on every run. aggregate_hvr.svg is the Supp Fig S1 panel.
+on every run.
 
 1. recovered_fronts.svg — small multiples, one panel per (noise_channel,
    error_rate). Per (method, lambda) mean ± SE markers across trials, with
@@ -595,9 +595,9 @@ def plot_aggregate_hvr(hv_df: pd.DataFrame, outdir: Path) -> None:
     Small-regime only. HVR = HV(method) / HV(exhaustive); 1.0 means the
     method recovered the full true-PF hypervolume. A dashed y=1 reference
     line is drawn per panel so readers can read off "what fraction of
-    achievable HV did this method capture?". The line uses the same
-    vermillion dashed style as Fig. 2B's rho = 1 reference, and is labelled
-    "Optimal" once per row — inside the last panel, just above the line —
+    achievable HV did this method capture?". The line is vermillion and
+    dashed, and is labelled "Optimal" once per row — inside the last panel,
+    just above the line —
     so the 4x3 grid carries four labels rather than twelve while keeping
     the panel width unchanged. Skipped entirely when no cell has a finite
     hvr (i.e., the input data is all large-regime).
@@ -664,8 +664,7 @@ def plot_aggregate_hvr(hv_df: pd.DataFrame, outdir: Path) -> None:
                 ordered=True,
             )
 
-            # y=1 reference (true-PF ceiling) — drawn behind the boxes, in
-            # the same style as Fig. 2B's "Optimal" line.
+            # y=1 reference (true-PF ceiling) — drawn behind the boxes.
             ax.axhline(
                 1.0, ls="--", lw=1, color=OKABE_ITO["vermillion"], zorder=0,
             )
@@ -693,7 +692,7 @@ def plot_aggregate_hvr(hv_df: pd.DataFrame, outdir: Path) -> None:
             ax.set_yticks([t for t in ax.get_yticks() if t <= 1.0 + 1e-9])
 
             # Label the ceiling once per row, in the last column, riding the
-            # right end of the line (Fig. 2B convention, one label per row).
+            # right end of the line (one label per row).
             if j == n_cols - 1:
                 ax.annotate(
                     "Optimal",

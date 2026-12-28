@@ -2,7 +2,7 @@
 
 By default a visualizer writes its paper panels and diagnostics only; the debug
 plots need --debug-plots. Covers the rounds x epsilon sweep heatmaps (Fig 3c)
-and the objective-correlation per-trial scatters (Fig 2a) and summaries.
+and the objective-correlation per-trial scatters and summaries.
 The 2-D synthetic benchmark's per-trial directories are tested in
 test_2d_synthetic_benchmark.py, beside the fixture that runs it.
 """
@@ -146,7 +146,7 @@ def _run(main, monkeypatch, *argv: str) -> None:
     main()
 
 
-def test_objective_scatter_default_keeps_only_the_fig2a_trial(tmp_path, monkeypatch, capsys):
+def test_objective_scatter_default_keeps_only_the_representative_trial(tmp_path, monkeypatch, capsys):
     import scripts.benchmark.synthetic.visualize_duet_vs_baseline_objectives as viz
 
     _objective_parquet(tmp_path, trials=(1, 2, 3))

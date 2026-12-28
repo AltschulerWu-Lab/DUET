@@ -9,7 +9,7 @@
 # the other two envs, `ops` and `scanpy_env`). Works from any cwd. Checks the
 # inputs that are not in git before starting anything.
 #   bash experiments/run_all.sh                        # every entry, in order
-#   bash experiments/run_all.sh synthetic_hvr ...      # a subset, still in order
+#   bash experiments/run_all.sh synthetic_enumeration ...   # a subset, still in order
 #   bash experiments/run_all.sh ops_crispick_genome_wide:cross_eval    # one step
 #   VARIANT=smoke bash experiments/run_all.sh          # the smoke configs (short runs)
 #   UNATTENDED=1 bash experiments/run_all.sh ...       # carry on past failures (below)
@@ -18,7 +18,7 @@
 # (experiment:step). Unknown names are rejected. Entries always run in the
 # order below, whatever order they are named in.
 #
-# Entries: synthetic_objective_correlation, synthetic_hvr, ops_crispri_symmetric,
+# Entries: synthetic_enumeration, ops_crispri_symmetric,
 # ops_crispri_cross_eval, merfish_zhang2023_v2, merfish_2000_genes,
 # merfish_expression_prior, wmb10x_landscape, nisseq_error_analysis,
 # pep_grid_glyph, ops_crispri_rounds_error_sweep, then
@@ -63,7 +63,7 @@
 # exit, then SIGKILL for whatever remains (named in the driver note if even
 # that fails).
 #
-# Cost: about 4 days for all twelve on the reference hardware, most of it the
+# Cost: about 4 days for all eleven on the reference hardware, most of it the
 # genome-wide runs (about 80 h); see README.md (Cost).
 # =============================================================================
 set -euo pipefail
@@ -82,8 +82,7 @@ ORDER=()
 declare -A HARD=() SOFT=()
 entry() { ORDER+=("$1"); HARD[$1]="${2:-}"; SOFT[$1]="${3:-}"; }
 
-entry synthetic_objective_correlation
-entry synthetic_hvr
+entry synthetic_enumeration                           # Fig 2, Supp S1 (CPU, about 27 min)
 entry ops_crispri_symmetric
 entry ops_crispri_cross_eval
 entry merfish_zhang2023_v2

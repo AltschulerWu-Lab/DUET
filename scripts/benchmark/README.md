@@ -37,15 +37,19 @@ with `conda env create -f environments/ops.yml`
 | `make_bostrom_panel.py` | Turns a Boström et al. codebook into a `{Gene, Sequence}` panel CSV, used as a baseline and as a warm start. | `make_panels.sh` of `merfish_2000_genes` and `merfish_zhang2023_v2`; `make_panels.py` of `merfish_expression_prior` |
 | `recompute_crowding.py` | Re-runs only the optical-crowding simulation of an existing MERFISH result, for example at more trials. | `merfish_2000_genes` and `merfish_zhang2023_v2` (see their READMEs) |
 
-The synthetic benchmarks are in `synthetic/`:
+The scripts in `synthetic/` run synthetic benchmarks on small pools. No experiment calls them:
+the paper's synthetic benchmark has its own scripts, in
+[`experiments/synthetic_enumeration/`](../../experiments/synthetic_enumeration/README.md). Release
+v0.2.0 has the two experiments that ran the first four (`synthetic_hvr` and
+`synthetic_objective_correlation`).
 
 | Script | What it does | Used by |
 |---|---|---|
-| `run_2d_synthetic_benchmark.py` | Synthetic pools with uniform random scores. Runs DUET and two greedy baselines (NLL and Hamming distance) over a λ sweep, enumerates the exact Pareto fronts of small pools, and computes normalized hypervolume. | `synthetic_hvr` |
-| `visualize_2d_synthetic_benchmark.py` | Its figures: recovered fronts and hypervolume box plots. | `synthetic_hvr` |
-| `visualize_duet_vs_baseline_objectives.py` | Per-trial scatter of each objective against decoding accuracy. | `synthetic_objective_correlation` |
-| `visualize_baseline_summary.py` | Spearman correlation and regret of each objective across trials. | `synthetic_objective_correlation` |
-| `run_duet_vs_baseline_objectives.py` | Enumerates every codebook of small synthetic pools and scores each objective (reject decoding). The experiment runs `run_rtb.py`, its random-tie-break sibling in `experiments/synthetic_objective_correlation/`. | `tests/regression/test_baseline_objectives_refactor_parity.py` |
+| `run_2d_synthetic_benchmark.py` | Synthetic pools with uniform random scores. Runs DUET and two greedy baselines (NLL and Hamming distance) over a λ sweep, enumerates the exact Pareto fronts of small pools, and computes normalized hypervolume. | `tests/test_2d_synthetic_benchmark.py`, `tests/test_2d_synthetic_benchmark_config.py` |
+| `visualize_2d_synthetic_benchmark.py` | Its figures: recovered fronts and hypervolume box plots. | `tests/test_2d_synthetic_benchmark.py` |
+| `visualize_duet_vs_baseline_objectives.py` | Per-trial scatter of each objective against decoding accuracy. | `tests/test_duet_vs_baseline_objectives.py`, `tests/test_synthetic_sweep_tiers.py` |
+| `visualize_baseline_summary.py` | Spearman correlation and regret of each objective across trials. | `tests/test_baseline_summary_visualizer.py`, `tests/test_synthetic_sweep_tiers.py` |
+| `run_duet_vs_baseline_objectives.py` | Enumerates every codebook of small synthetic pools and scores each objective (reject decoding). | `tests/regression/test_baseline_objectives_refactor_parity.py` |
 | `run_duet_vs_baseline_objectives_sampled.py` | The same with sampled codebooks, for pools too large to enumerate. | `tests/test_baseline_objectives_module.py` |
 | `run_objective_gap.py`, `visualize_objective_gap.py` | Decoding accuracy against DUET's union-bound objective for every codebook of a small synthetic pool. | `tests/test_objective_gap.py` |
 
@@ -102,7 +106,7 @@ The visualizers sort their figures into three tiers
 | `visualize_comparison.py` | hypervolume bar chart, aggregated Pareto fronts | per-trial hypervolume and Pareto plots |
 | `visualize_merfish.py` | crowding fronts and bar chart, decode-accuracy histograms, Hamming-weight distribution, mean and 5th-percentile bar plots | the other metric bar plots, the matched-λ jointplot, `identified_fraction_vs_count`, the three per-λ sweeps (`figures/*_sweep/`) |
 | `synthetic/visualize_2d_synthetic_benchmark.py` | aggregate HV, HVR and IGD, both recovered-front figures | `raw_scatter_per_trial/`, `pareto_per_trial/` |
-| `synthetic/visualize_duet_vs_baseline_objectives.py` | `trial_01.svg` (the paper panel) | the other trials |
+| `synthetic/visualize_duet_vs_baseline_objectives.py` | `trial_01.svg` (the representative trial) | the other trials |
 | `synthetic/visualize_baseline_summary.py` | both figures | nothing (the flag is accepted for a uniform command line) |
 
 - `visualize_benchmark.py`, `visualize_comparison.py` and `visualize_merfish.py`
@@ -320,6 +324,9 @@ present.
 
 ### Synthetic configs
 
-`experiments/synthetic_hvr/config.yaml` and
-`experiments/synthetic_objective_correlation/config.yaml` document their keys
-in their comments.
+The synthetic runners define their config keys in code:
+`TwoDSyntheticBenchmarkConfig` in `synthetic/run_2d_synthetic_benchmark.py` and
+`BaselineObjectivesConfig` in `src/duet/benchmark/baseline_objectives.py`. Their
+`pool` and `evaluator` blocks reject unknown keys. Release v0.2.0 has two
+commented examples, `experiments/synthetic_hvr/config.yaml` and
+`experiments/synthetic_objective_correlation/config.yaml`.

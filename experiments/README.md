@@ -14,8 +14,7 @@ sha256 and source, is listed in [INPUTS.md](INPUTS.md).
 | Panel(s) | Folder | Needs, beyond the repository |
 |---|---|---|
 | Fig 1b (PEP grid glyph only) | [`pep_grid_glyph/`](pep_grid_glyph/README.md) | nothing |
-| Fig 2a,b | [`synthetic_objective_correlation/`](synthetic_objective_correlation/README.md) | nothing |
-| Supp S1 | [`synthetic_hvr/`](synthetic_hvr/README.md) | GPUs |
+| Fig 2, Supp S1 | [`synthetic_enumeration/`](synthetic_enumeration/README.md) | nothing |
 | Fig 3b (both panels), Supp S2a-g | [`ops_crispri_symmetric/`](ops_crispri_symmetric/README.md) | GPUs, `ops` env |
 | Fig 3c | [`ops_crispri_rounds_error_sweep/`](ops_crispri_rounds_error_sweep/README.md) | GPUs, `ops` env |
 | Fig 3d-f, Supp S3c | [`ops_crispick_genome_wide/`](ops_crispick_genome_wide/README.md) | GPUs, `ops` env, the CRISPick table, the NIS-seq channel matrices (if not in your copy), 2.5 TB of disk |
@@ -46,7 +45,7 @@ sha256 and source, is listed in [INPUTS.md](INPUTS.md).
 conda activate duet                             # the env from environment.yml (see Environments)
 bash experiments/<name>/run.sh                  # one experiment, from any cwd
 bash experiments/run_all.sh                     # every entry in order; stops at the first failure
-bash experiments/run_all.sh synthetic_hvr ...   # a subset, still in order; unknown names are rejected
+bash experiments/run_all.sh synthetic_enumeration ...   # a subset, still in order; unknown names are rejected
 bash experiments/run_all.sh ops_crispick_genome_wide:cross_eval   # one step of the genome-wide set
 UNATTENDED=1 bash experiments/run_all.sh ...    # carry on past failures (see Unattended runs)
 DRY_RUN=1 bash experiments/run_all.sh ...       # preflight and plan only; runs nothing
@@ -55,7 +54,7 @@ VARIANT=smoke bash experiments/run_all.sh       # the whole smoke suite (see Smo
 ```
 
 **Entries and order.** `run_all.sh` runs these entries, in this order, whatever order they are
-named in: `synthetic_objective_correlation`, `synthetic_hvr`, `ops_crispri_symmetric`,
+named in: `synthetic_enumeration`, `ops_crispri_symmetric`,
 `ops_crispri_cross_eval`, `merfish_zhang2023_v2`, `merfish_2000_genes`, `merfish_expression_prior`,
 `wmb10x_landscape`, `nisseq_error_analysis`, `pep_grid_glyph`, `ops_crispri_rounds_error_sweep`, then
 `ops_crispick_genome_wide:position_varying_asymmetric`, `:symmetric`, `:position_varying`,
@@ -147,7 +146,7 @@ missing one fails at once rather than hours into the run, and prints how to get 
 A preflight failure stops the run in both modes, and is recorded in the status file.
 
 **Smoke variant.** With `VARIANT=smoke`, each `run.sh` reads `config.smoke.yaml` beside the real
-config, for example `VARIANT=smoke bash experiments/synthetic_hvr/run.sh`. The cross-eval and
+config, for example `VARIANT=smoke bash experiments/synthetic_enumeration/run.sh`. The cross-eval and
 genome-wide configs use `<name>.smoke.yaml`, and the Fig 3c sweep uses `<stem>.smoke.yaml` (three
 points; `python make_configs.py --smoke` writes them). The smoke configs are in the repository. They
 are shrink-copies of the real configs (fewer trials, samples and λ values, smaller pools) that write
@@ -156,7 +155,7 @@ under `results/smoke/` and keep the code path the real run takes. For example, t
 all 2,000 genes (S4b's panel check). A smoke run reads the same input files as the real run.
 `wmb10x_landscape` has no config: `VARIANT=smoke` runs steps 1-2 only and moves its logs, scratch and
 numba cache under `results/smoke/`; `WMB10X_STEPS` picks steps (default `"1 2 3 4"`). On the
-reference hardware the smoke suite took about 10 min for the first eight experiments. The last four
+reference hardware the smoke suite took about 10 min for the first seven experiments. The last four
 smokes took about 1 min (S3a), 3 s (glyph), 1 min (sweep) and 30 min (genome-wide) when each was run
 on its own. The sweep smoke's reference check reads the `ops_crispri_symmetric` smoke outputs, which
 run earlier in the suite.
@@ -173,10 +172,10 @@ Keep the names `ops` and `scanpy_env`: the configs and drivers use them
 ([environments/README.md](../environments/README.md)).
 
 `wmb10x_landscape/run.sh` needs no active env. It puts `src/` on `PYTHONPATH` so step 4 can import
-`duet.plotting`. The GPU configs (`device: "gpu:all"`) are `synthetic_hvr`, the four OPS experiments
+`duet.plotting`. The GPU configs (`device: "gpu:all"`) are the four OPS experiments
 and both MERFISH experiments. Their `run.sh` prints `nvidia-smi` output first, to the terminal only
-(it runs outside `script(1)`, so it is not in `<outdir>/logs/`). `nisseq_error_analysis` and
-`pep_grid_glyph` are CPU only.
+(it runs outside `script(1)`, so it is not in `<outdir>/logs/`). `synthetic_enumeration`,
+`nisseq_error_analysis` and `pep_grid_glyph` are CPU only.
 
 ## Cost on the reference hardware
 
@@ -187,8 +186,7 @@ measured the parts.
 
 | Experiment | Hardware | Wall clock | Notes |
 |---|---|---|---|
-| synthetic_objective_correlation | CPU, one process | 7m26s | About 1 min of it is figures. |
-| synthetic_hvr | 4 GPUs; swap search on CPU | 17m06s | About 60% is exhaustive-front scoring (including DUET setup). |
+| synthetic_enumeration | CPU, 20 processes | 26m34s | Codebook size 10 took 5 min and the five other sizes 21 min (3.6 to 4.9 min each); the classic greedy rule and the figures took 15 s. About 8.4 CPU-hours in all. |
 | ops_crispri_symmetric | 4 GPUs; DUET swaps and baselines on CPU | 31m16s | 5 trials of about 4 min, then about 8-10 min of figures. |
 | ops_crispri_cross_eval | 4 GPUs; CPU as above | 2h06m | 4 phase-1 runs of about 20 min plus about 4 min of figures each, then the cross-eval, about 6 min. |
 | merfish_zhang2023_v2 | 4 GPUs | 3h19m | Mostly the PEP: in a 2h56m run, PEP 2h26m (GPU pass 2h07m, host transpose and symmetrize 19m) and DUET 9-λ sweep 29m. |
@@ -200,7 +198,7 @@ measured the parts.
 | ops_crispri_rounds_error_sweep | 4 GPUs; DUET swaps (31 workers) and baselines on CPU | 8h50m03s | 18 points, run one after another, all 90 PEPs built cold. The DUET sweep took 379 min. PEP cache about 46.5 GB. |
 | ops_crispick_genome_wide | 4 GPUs; DUET swaps, Sivanandan and Feldman on CPU | 75h50m | Four arms 68h36m (15h33m-18h51m each), cross-eval 5h48m, visualize 1h26m. Disk below. |
 
-All twelve take about 4 days, most of it the genome-wide arms.
+All eleven take about 4 days, most of it the genome-wide arms.
 
 The genome-wide PEP covers 289,113 unique 14-mers. Per arm, a full run measured:
 - PEP 5h45m-7h14m. The host transpose and symmetrize are I/O-bound and vary.
@@ -256,9 +254,8 @@ tiers below):
 | Panel | File | Kept by default as |
 |---|---|---|
 | Fig 1b glyph (before the hand edits at assembly) | `pep_grid_glyph/pairwise_error_final.svg` | untiered |
-| Fig 2a | `synthetic_objective_correlation/figures/baseline_comparison_per_trial/trial_01.svg` | hard-coded in `scripts/benchmark/synthetic/visualize_duet_vs_baseline_objectives.py` (`PAPER_PANELS`) |
-| Fig 2b | `synthetic_objective_correlation/figures/summary_spearman.svg` | aggregated |
-| Supp S1 | `synthetic_hvr/aggregate_hvr.svg` | aggregated |
+| Fig 2 (all five panels) | `synthetic_enumeration/figures/synthetic_enumeration.svg` | untiered |
+| Supp S1 (all three panels) | `synthetic_enumeration/figures/synthetic_codebook_size.svg` | untiered |
 | Fig 3b left | `ops_crispri_symmetric/pareto_fronts/Mean_decode_accuracy_aggregated.svg` | aggregated |
 | Fig 3b right | `ops_crispri_symmetric/guide_level_comparisons/all_baselines_vs_duet_97p5pct_trial_3_distributions.svg` | `visualization.paper_panels` in `ops_crispri_symmetric/config.yaml` |
 | Fig 3c top | `ops_crispri_rounds_error_sweep/sweep_figures/heatmap_maximum_activity_mean_decode_accuracy_10th_percentile.svg` | hard-coded in `ops_crispri_rounds_error_sweep/visualize_sweep.py` (`FIG3C_PANELS`) |
@@ -344,13 +341,13 @@ The visualizers sort their figures into three tiers (`src/duet/plotting/tiers.py
   (cd experiments/ops_crispri_cross_eval && python ../../scripts/benchmark/visualize_comparison.py --config eval_position_varying_asymmetric.yaml --debug-plots)
   (cd experiments/merfish_2000_genes && python ../../scripts/benchmark/visualize_merfish.py --config config.yaml --debug-plots)
   python experiments/ops_crispri_rounds_error_sweep/visualize_sweep.py --debug-plots
-  PYTHONPATH=. python -m scripts.benchmark.synthetic.visualize_2d_synthetic_benchmark --indir results/experiments/synthetic_hvr --debug-plots
   ```
 
 - **Which scripts take the flag.** `visualize_benchmark.py`, `visualize_comparison.py`,
-  `visualize_merfish.py`, `merfish_2000_genes/make_figures.py`,
-  `ops_crispri_rounds_error_sweep/visualize_sweep.py`, and the synthetic
-  `visualize_2d_synthetic_benchmark.py` and `visualize_duet_vs_baseline_objectives.py`.
+  `visualize_merfish.py`, `merfish_2000_genes/make_figures.py` and
+  `ops_crispri_rounds_error_sweep/visualize_sweep.py`. Two visualizers of
+  `scripts/benchmark/synthetic/`, which no experiment runs, take it too
+  (`visualize_2d_synthetic_benchmark.py` and `visualize_duet_vs_baseline_objectives.py`);
   `visualize_baseline_summary.py` accepts it and ignores it: both its figures are aggregated.
 - **Each run says what it skipped.** A tiered visualizer prints how many debug plots it skipped and
   names `--debug-plots`. A default run creates a folder only when it writes into it, so it leaves
@@ -373,9 +370,9 @@ The visualizers sort their figures into three tiers (`src/duet/plotting/tiers.py
   - Used by `ops_crispri_symmetric/config.yaml` (Fig 3b right, S2d-g) and both MERFISH configs (the
     λ = 0.80 inset).
 - **Hard-coded panels.** Scripts that exist for one experiment name their panels in code:
-  `visualize_sweep.py` (`FIG3C_PANELS`), `merfish_2000_genes/make_figures.py` (Fig 4d,e) and
-  `visualize_duet_vs_baseline_objectives.py` (`PAPER_PANELS`, Fig 2a; it takes no config).
+  `visualize_sweep.py` (`FIG3C_PANELS`) and `merfish_2000_genes/make_figures.py` (Fig 4d,e).
 - **Untiered.** These take no flag and write every figure on every run:
+  - `synthetic_enumeration`: it writes two figures, Fig 2 and Supp S1, each whole.
   - `nisseq_error_analysis`: its notebook is a copy that changes only cell 1, so gating the save
     cells would break that rule, and `nbconvert` passes no arguments. It has no per-trial figures.
   - `pep_grid_glyph`: it writes only the panel. Its `rx` variants are already opt-in
@@ -392,8 +389,6 @@ Figures written per experiment, full configs:
 
 | Experiment | Default | With `--debug-plots` |
 |---|---|---|
-| synthetic_objective_correlation | 3 | 22 |
-| synthetic_hvr | 5 | 15 |
 | ops_crispri_symmetric | 13 (8 aggregated, 5 listed panels) | 459 |
 | ops_crispri_cross_eval | 40 (8 per arm, 8 for the cross-eval) | 1,884 |
 | ops_crispick_genome_wide | 40 (8 per arm, 8 for the cross-eval) | 244 |
@@ -408,16 +403,14 @@ Figures written per experiment, full configs:
   `results/experiments/ops_crispri_cross_eval/logs/`, and the wmb10x logs to
   `results/experiments/wmb10x_landscape/logs/`. PEP caches go to `results/cache/<name>/`. Scratch
   goes to `results/scratch/<name>/`. The GPU drivers and wmb10x point `TMPDIR` there (OPS and
-  MERFISH use `<scratch_dir>/tmp`). The Fig 2, S4b, S3a and Fig 1b drivers set no `TMPDIR`; S3a
-  and Fig 1b write no scratch.
+  MERFISH use `<scratch_dir>/tmp`). The Fig 2, S4b, S3a and Fig 1b drivers set no `TMPDIR`; Fig 2,
+  S3a and Fig 1b write no scratch.
 - **Logs.** Every runner, visualizer and figure script tees its output to `<outdir>/logs/*.log`.
   The runners, the S4b build and evaluate steps and the four wmb10x steps run under `script(1)`.
   Each `script(1)` step leaves a verbatim `*.raw.log` and a cleaned `*.log`; if the step fails, the
-  driver stops before writing the cleaned copy.
+  driver stops before writing the cleaned copy. The `synthetic_enumeration` steps print no progress
+  bars and are teed directly.
 - **Exceptions to the layout.**
-  - S1's PEP cache is hard-coded by the runner at `<outdir>/artifacts/pep_cache/`, not under
-    `results/cache/`. The runner also ignores `evaluator.scratch_dir`, so `run.sh` sets `TMPDIR`
-    instead.
   - `wmb10x_landscape` runs the scripts unmodified, and they write to fixed, gitignored repo paths:
     `data/raw/WMB-10X/`, `data/processed/WMB-10X/` (687 MB `centroids.npy`) and `results/wmb10x/`.
     Only its logs go under `results/experiments/`.
@@ -426,15 +419,17 @@ Figures written per experiment, full configs:
   - `nisseq_error_analysis` reads its inputs from the gitignored `data/raw/NISseq_HeLa_IL1b/` (a
     folder, or a link to one), and imports `error_utils.py` from its own folder. It sets
     `PYTHONDONTWRITEBYTECODE=1`, so it leaves no `__pycache__` there.
+  - The `synthetic_enumeration` scripts import `benchmark.py` from their own folder, and its `run.sh`
+    sets `PYTHONDONTWRITEBYTECODE=1` for the same reason.
 - **λ convention** ([ADR 0001](../docs/adr/0001-lambda-weights-decoding-accuracy.md)). The configs use
   J = λ·decode + (1-λ)·secondary, so λ = 1 is decode-only. Every λ is written as a literal decimal.
   Some config comments quote λ values of the paper's original runs, which used λ_old = 1 − λ.
 - **Config headers.** Each config opens with a block listing how it differs from the configuration
   of the paper's original run. Some configs then keep that run's header. Its references to
-  `README.md` and sibling configs mean files of the original run, which are not in this repository,
-  and the S1 header's prose uses the old λ convention. Likewise, the `MIGRATED COPY of
-  scripts/benchmark/archive/...` and `Source bundle:` lines at the top of configs, drivers and
-  scripts name the as-run bundle each file was copied from; that bundle is not in this repository.
+  `README.md` and sibling configs mean files of the original run, which are not in this repository.
+  Likewise, the `MIGRATED COPY of scripts/benchmark/archive/...` and `Source bundle:` lines at the
+  top of configs, drivers and scripts name the as-run bundle each file was copied from; that bundle
+  is not in this repository.
 
 ## Path convention
 
@@ -459,9 +454,8 @@ therefore agree, and the drivers work from any cwd.
 - The `WeissmanCRISPRi` pool CSV is located through the installed package, not the config. It is
   `data/processed/Horlbeck_2016/CRISPRi_v2_1.csv`, so it needs the editable install.
 - Unknown keys are ignored silently: an extra `lambdas:` key does nothing. The key is `lambda`, and it
-  is required (a config with only `lambdas:` fails with `KeyError`). The exceptions are the strict
-  `pool` and `evaluator` blocks of the synthetic configs, which reject unknown keys. Path strings
-  enter the PEP cache fingerprint.
+  is required (a config with only `lambdas:` fails with `KeyError`). Path strings enter the PEP
+  cache fingerprint.
 
 ## Numerical determinism
 
@@ -480,15 +474,14 @@ the cost notes).
   position-varying asymmetric NLL and Hamming 0. MERFISH (Zhang channel, asymmetric NLL, HW4 32-bit
   codewords): 4,375 and 4,495 of 62,500 PEP cells differ (by up to 21 of 300 counts), and 219 and 228
   of 250 codeword accuracies (by up to 0.12). A Hamming control on the Zhang channel matched exactly,
-  and repeats on the same GPU were identical. Hamming costs are exact. This matters for S1, the NLL
+  and repeats on the same GPU were identical. Hamming costs are exact. This matters for the NLL
   cross-eval configs and both MERFISH experiments. Keep the config's `device` when comparing numbers.
 - **`num_cpus` never changes random draws, but on CPU it can change NLL arithmetic.** With NLL
   decoding metrics on CPU, `num_cpus` 1 and `num_cpus` 2 or more can give different PEP counts: one
   process uses multithreaded BLAS, while worker processes pin BLAS to one thread each. Values of 2 or
   more agree with each other. GPU runs are unaffected. The PEP config's `num_cpus` is also part of
-  the PEP cache fingerprint: `duet.pep.num_cpus` for OPS and MERFISH, and `evaluator.num_cpus` for S1
-  (its runner builds the PEP from the `evaluator` block). Changing it forces a rebuild, which is a
-  new draw when unseeded.
+  the PEP cache fingerprint (`duet.pep.num_cpus` for OPS and MERFISH). Changing it forces a rebuild,
+  which is a new draw when unseeded.
 - **Memory budgets and batch sizes affect speed and memory, not results.** `num_samples` is numerical.
 - **OPS is seeded (ground truth 42, PEP 43), but differs from the paper's draws.** The paper's OPS
   runs left `evaluator.seed` and `duet.pep.seed` unset, so the ground truth and the PEP drew fresh OS
@@ -506,10 +499,12 @@ the cost notes).
 - **Re-runs are new draws, not relabelings.** The per-λ optimizer seed is `seed + int(λ·1000)`
   (`src/duet/runner/core.py`). At temperature 0 this seed only breaks exact ties among maximal swap
   deltas.
-- **Synthetic experiments reproduce bit for bit.** The Fig 2 parquet (240,240 rows x 12 columns)
-  repeats the paper's bit for bit; its file hash differs only through parquet-writer metadata. All
-  240 S1 per-cell HVR values repeat the paper's (median DUET 0.9531, Greedy NLL 0.7372, Greedy
-  Hamming 0.7471). Every S1 pick at λ equals the paper's pick at λ_old = 1 − λ.
+- **The synthetic benchmark is exact and seeded.** `synthetic_enumeration` runs on CPU in float64
+  and has no GPU path. Decoding accuracies are sums over all 256 reads, and every draw (the pools,
+  the 20,000 simulated reads per codeword of DUET's surrogate, the initial codebooks and the
+  optimizer's tie-breaks) has a fixed seed, so `processes` does not change the results. Two re-runs,
+  one in the paper environment (`ci/constraints-oldest.txt`) and one with newer numpy, scipy and
+  pandas, repeated the paper's seven result tables byte for byte. Its `run.sh` checks their sha256.
 - **S3a** has no randomness: `head(N)` of tile-sorted files, and exact integer distances. Its
   matrices repeat the paper's byte for byte. Its SVGs are not byte-reproducible (matplotlib writes a
   date and random ids), so compare panels by coordinates.

@@ -231,7 +231,8 @@ Rao, L., Wu, L. F. & Altschuler, S. J. DUET: Multi-objective optimization of cod
 barcode-based assays. Submitted.
 
 The software citation is in [CITATION.cff](CITATION.cff). Each release is archived on Zenodo:
-DUET v0.2.1 is the version used in the manuscript, and
+DUET v0.2.1, the version used in the manuscript, is
+[doi:10.5281/zenodo.25711359](https://doi.org/10.5281/zenodo.25711359), and
 [doi:10.5281/zenodo.23201288](https://doi.org/10.5281/zenodo.23201288) always resolves to the
 latest release.
 

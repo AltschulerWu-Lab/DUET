@@ -467,8 +467,8 @@ the cost notes).
   identical random streams on CPU and GPU, but the arithmetic differs. The PEP is float32 on both
   devices, summed by different BLAS libraries (CPU BLAS vs cuBLAS). The ground truth is float64 on
   CPU and a float32 matrix multiply on GPU. Near-ties can flip in both. Measured on CPU by applying
-  both kinds of ground-truth arithmetic to the same draws: 22,276 of 3.1M competitor comparisons flip
-  for the synthetic asymmetric channel, and 41 of 14.4M for NIS-seq asymmetric. Measured CPU vs GPU
+  both kinds of ground-truth arithmetic to the same draws: 41 of 14.4M competitor comparisons flip
+  for NIS-seq asymmetric (`ops_crispri_cross_eval`). Measured CPU vs GPU
   (2026-09-23; 250 random codewords, K = 300, two probes with different codebooks): OPS NIS-seq
   asymmetric NLL 23 and 32 of 62,500 PEP cells differ, position-varying NLL 1 and 0,
   position-varying asymmetric NLL and Hamming 0. MERFISH (Zhang channel, asymmetric NLL, HW4 32-bit

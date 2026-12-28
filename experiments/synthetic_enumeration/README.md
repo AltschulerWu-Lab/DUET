@@ -114,7 +114,7 @@ To compare values instead of files, read the tables with `pd.read_csv(path, floa
 - **`processes` does not change the results.** Conditions are independent, and each is computed in one process. The tables were byte-identical with 16, 20 and 24 processes.
 - **`pools` and `sizes` select what is run.** A condition's row does not depend on which other pools or sizes are run: the smoke run's rows equal the pool-13 rows of the full run.
 - **Library versions.** The paper's tables were written with numpy 2.4.2, scipy 1.17.0 and pandas 3.0.0, the versions of `ci/constraints-oldest.txt` (install them with `pip install -c ci/constraints-oldest.txt ".[benchmark,test]"`). Re-runs with those versions and with numpy 2.4.6, scipy 1.17.1 and pandas 3.0.6 were byte-identical. Other versions have not been tried.
-- The SVGs are not byte-reproducible: matplotlib writes a date and random ids into them. The scatter of Fig 2b is rasterized inside the SVG and the PDF.
+- The SVGs are not byte-reproducible: matplotlib writes a date and random ids into them. With matplotlib 3.10.8, which drew the paper's figures, nothing else differed from the paper's SVGs, and the PNG was byte-identical. With matplotlib 3.11.2 the paths and the embedded images were unchanged, but most text labels moved by up to 0.8 pt, and the PNG was not byte-identical. The scatter of Fig 2b is rasterized inside the SVG and the PDF.
 - **Code.** The scripts import the noise channels and `compute_pairwise_nll` from `src/duet/benchmark/` and the optimizer and swap caches from `src/duet/pareto_optimization.py`. A change there can change the output.
 
 ## Smoke test

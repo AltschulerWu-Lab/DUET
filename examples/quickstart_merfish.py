@@ -25,7 +25,7 @@ Usage:
 Expected output (Intel Xeon E5-2640 v4, 4 CPU cores, CPU only; runtime
 44 s):
 
-    DUET 0.2.0 quickstart (MERFISH). Toy scale, on CPU: real panels should run on GPU (pip install "duet-codebook[gpu]", device="auto").
+    DUET 0.2.1 quickstart (MERFISH). Toy scale, on CPU: real panels should run on GPU (pip install "duet-codebook[gpu]", device="auto").
     Using 40 candidate barcodes per gene (default 1,000) to fit the CPU budget. Expression is SYNTHETIC (log-normal).
        codebook  accuracy_mean  accuracy_p10  surrogate_accuracy  crowding  duplicate_codewords  on_pareto_front
         initial         0.9632        0.9562              0.9405    0.0000                    0            False

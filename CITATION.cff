@@ -7,7 +7,7 @@ abstract: >-
   barcode-based assays such as optical pooled screens and MERFISH by trading
   decoding accuracy against an experiment-specific objective, and returns the
   Pareto front of codebooks.
-version: 0.2.0
+version: 0.2.1
 doi: 10.5281/zenodo.23201288
 license: MIT
 repository-code: "https://github.com/AltschulerWu-Lab/DUET"

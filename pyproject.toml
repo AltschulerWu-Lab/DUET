@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "duet-codebook"
-version = "0.2.0"
+version = "0.2.1"
 description = "DUET (Decoding Unified with Experimental Trade-offs): multi-objective codebook design for barcode-based assays"
 readme = "README.md"
 license = "MIT"
